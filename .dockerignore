@@ -1,0 +1,19 @@
+# Exclude files not needed in the Docker build context
+__pycache__
+*.pyc
+*.pyo
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+*.md
+.vscode
+.idea
+venv
+.venv
+pgdata
+data
+logs
+*.log
+docker-compose*.yml

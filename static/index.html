@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TaskBoard — a lightweight task management app for DevOps pipeline demos." />
+    <title>TaskBoard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <!-- ── Ambient Glow Blobs ────────────────────────────── -->
+    <div class="glow glow--purple" aria-hidden="true"></div>
+    <div class="glow glow--cyan" aria-hidden="true"></div>
+
+    <div class="app-wrapper">
+        <!-- ── Header ──────────────────────────────────────── -->
+        <header class="header" id="app-header">
+            <div class="header__brand">
+                <span class="header__icon" aria-hidden="true">📋</span>
+                <h1 class="header__title">TaskBoard</h1>
+            </div>
+            <div class="header__status" id="health-badge">
+                <span class="status-dot" id="status-dot"></span>
+                <span class="status-text" id="status-text">Checking…</span>
+            </div>
+        </header>
+
+        <!-- ── Add Task Form ───────────────────────────────── -->
+        <section class="card card--form" id="add-task-section">
+            <h2 class="card__heading">New Task</h2>
+            <form id="task-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="task-title" class="form-label">Title</label>
+                    <input
+                        type="text"
+                        id="task-title"
+                        class="form-input"
+                        placeholder="What needs to be done?"
+                        required
+                        maxlength="200"
+                    />
+                </div>
+                <div class="form-group">
+                    <label for="task-desc" class="form-label">Description <span class="muted">(optional)</span></label>
+                    <textarea
+                        id="task-desc"
+                        class="form-input form-input--textarea"
+                        placeholder="Additional details…"
+                        rows="2"
+                        maxlength="1000"
+                    ></textarea>
+                </div>
+                <button type="submit" id="btn-add-task" class="btn btn--primary">
+                    <span class="btn__icon">＋</span> Add Task
+                </button>
+            </form>
+        </section>
+
+        <!-- ── Task List ───────────────────────────────────── -->
+        <section class="card" id="task-list-section">
+            <div class="card__header-row">
+                <h2 class="card__heading">Tasks</h2>
+                <span class="badge" id="task-count">0</span>
+            </div>
+            <div id="task-list" class="task-list">
+                <p class="empty-state" id="empty-state">No tasks yet — add one above ☝️</p>
+            </div>
+        </section>
+
+        <!-- ── Footer ──────────────────────────────────────── -->
+        <footer class="footer" id="app-footer">
+            TaskBoard &middot; DevOps Pipeline Demo &middot; <a href="/health" class="footer__link" id="health-link">/health</a>
+        </footer>
+    </div>
+
+    <!-- ── Edit Modal ──────────────────────────────────────── -->
+    <div class="modal-overlay" id="edit-modal" hidden>
+        <div class="modal" role="dialog" aria-labelledby="modal-heading">
+            <h2 class="modal__heading" id="modal-heading">Edit Task</h2>
+            <form id="edit-form" autocomplete="off">
+                <input type="hidden" id="edit-id" />
+                <div class="form-group">
+                    <label for="edit-title" class="form-label">Title</label>
+                    <input type="text" id="edit-title" class="form-input" required maxlength="200" />
+                </div>
+                <div class="form-group">
+                    <label for="edit-desc" class="form-label">Description</label>
+                    <textarea id="edit-desc" class="form-input form-input--textarea" rows="3" maxlength="1000"></textarea>
+                </div>
+                <div class="modal__actions">
+                    <button type="button" id="btn-cancel-edit" class="btn btn--ghost">Cancel</button>
+                    <button type="submit" id="btn-save-edit" class="btn btn--primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
